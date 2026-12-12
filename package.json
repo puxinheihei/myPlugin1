@@ -1,0 +1,6 @@
+{
+  "name": "@atlassian/dc.myPlugin1",
+  "author": "Atlassian",
+  "private": true,
+  "version": "1.0.0-SNAPSHOT"
+}
