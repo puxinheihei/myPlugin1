@@ -5,6 +5,7 @@
         <vendor name="${project.organization.name}" url="${project.organization.url}" />
         <param name="plugin-icon">images/pluginIcon.png</param>
         <param name="plugin-logo">images/pluginLogo.png</param>
+        <param name="configure.url">/plugins/servlet/myplugin-ci/admin</param>
     </plugin-info>
 
     <!-- add our i18n resource -->
@@ -21,4 +22,25 @@
         <context>myPlugin1</context>
     </web-resource>
     
+    <web-resource key="ci-issue-resources" name="Jenkins issue panel">
+        <dependency>com.atlassian.auiplugin:ajs</dependency>
+        <resource type="download" name="issue-panel.css" location="ci/ui.css"/>
+        <resource type="download" name="issue-panel.js" location="ci/issue-panel.js"/>
+        <context>jira.view.issue</context>
+        <context>atl.general</context>
+    </web-resource>
+    <servlet key="ci-control" class="com.atlassian.puxinheihei.ci.BuildServlet">
+        <url-pattern>/myplugin-ci/*</url-pattern>
+    </servlet>
+    <web-item key="ci-settings" name="Plugin FOR Jenkins" section="admin_plugins_menu/upm_section" weight="500">
+        <label key="ci.settings"/>
+        <link linkId="ci-settings-link">/plugins/servlet/myplugin-ci/admin</link>
+        <condition class="com.atlassian.puxinheihei.ci.Admin"/>
+    </web-item>
+    <web-panel key="ci-builds" location="atl.jira.view.issue.right.context" weight="205">
+        <label key="ci.builds"/>
+        <condition class="com.atlassian.puxinheihei.ci.Visible"/>
+        <context-provider class="com.atlassian.puxinheihei.ci.IssuePanelContext"/>
+        <resource name="view" type="velocity" location="ci.vm"/>
+    </web-panel>
 </atlassian-plugin>

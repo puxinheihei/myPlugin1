@@ -1,0 +1,18 @@
+#if ($ciIssueId)
+<div class="myplugin-ci-panel" data-issue-id="$ciIssueId" data-root="$!ciRoot">
+    <div class="ci-notice" role="status"></div>
+    <div class="ci-details">
+        <div class="ci-row"><span class="ci-key">任务：</span><span class="ci-value">$ciJob</span> $!ciCategory</div>
+        #if ($ciLast)
+            <div class="ci-row"><span class="ci-key">最近构建：</span><span>$ciLast</span></div>
+        #end
+        #if ($ciEmpty)
+            <small>请联系管理员同步并添加 Job。</small>
+        #end
+    </div>
+    <small class="ci-script-warning">若操作按钮未显示，请刷新并检查 issue-panel 脚本。</small>
+</div>
+#if ($ciRoot)
+<script src="$ciRoot/issue-panel" defer="defer"></script>
+#end
+#end

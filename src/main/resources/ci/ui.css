@@ -1,0 +1,12 @@
+.myplugin-ci-panel{overflow-wrap:anywhere;color:inherit;font:inherit}
+.myplugin-ci-panel .ci-row{display:flex;gap:6px;flex-wrap:wrap;align-items:baseline;margin:4px 0}
+.myplugin-ci-panel .ci-key{color:var(--ds-text-subtle,#526581);width:30%}
+.myplugin-ci-panel .ci-value{flex:1;min-width:70px}
+.myplugin-ci-panel .ci-row .aui-button{margin:0}
+.myplugin-ci-panel select{width:100%;max-width:100%;font:inherit;color:inherit;background:var(--ds-surface,#fff);border:1px solid var(--ds-border-input,#8590a2);padding:4px}
+.myplugin-ci-panel article{border-top:1px solid var(--ds-border,#dcdfe4);padding:5px 0}
+.myplugin-ci-panel article .ci-row span:first-child{flex:1}
+.myplugin-ci-panel small,.myplugin-ci-panel p{color:var(--ds-text-subtle,#526581);margin:4px 0}
+.myplugin-ci-panel b{font-size:12px;padding:1px 5px;border-radius:3px;background:var(--ds-background-information,#e9f2ff);color:var(--ds-text-information,#0055cc)}
+.myplugin-ci-panel .good{background:var(--ds-background-success,#dcfff1);color:var(--ds-text-success,#216e4e)}
+.myplugin-ci-panel .bad,.myplugin-ci-panel .ci-notice:not(:empty){background:var(--ds-background-danger,#ffebe6);color:var(--ds-text-danger,#ae2a19);padding:3px}

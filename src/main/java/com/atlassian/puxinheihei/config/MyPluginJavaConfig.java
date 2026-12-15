@@ -21,6 +21,10 @@ import static com.atlassian.plugins.osgi.javaconfig.OsgiServices.importOsgiServi
         PluginAccessorBean.class
 })
 public class MyPluginJavaConfig {
+    @Bean(initMethod = "start", destroyMethod = "stop")
+    public com.atlassian.puxinheihei.ci.Builds builds() {
+        return new com.atlassian.puxinheihei.ci.Builds();
+    }
 
 
     // imports ApplicationProperties from OSGi
